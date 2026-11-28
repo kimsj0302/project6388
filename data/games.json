@@ -57,7 +57,7 @@
       "en": "Being Hero",
       "ko": "Being Hero"
     },
-    "status": "playtest",
+    "status": "stable",
     "version": "v1.0.0",
     "summary": {
       "en": "Being Hero is a climbing/shedding survival card game where players manage light and dark cards, risk entering Rage through repeated passes, and try to keep the lowest penalty score over three rounds.",
@@ -83,7 +83,7 @@
       "en": "GOB (곱)",
       "ko": "GOB (곱)"
     },
-    "status": "prototype",
+    "status": "stable",
     "version": "v1.0.0",
     "summary": {
       "en": "GOB is a product-combination card game where players beat the previous pair with a higher product or match its result digits to seize the lead.",
