@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import type { Game, GameStatus } from "@/lib/types";
 import { localize } from "@/lib/types";
 import { getCatalogNumber } from "@/lib/games";
@@ -14,10 +14,6 @@ import {
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 type GamesDict = Dictionary["games"];
-
-interface GitHubLatestRelease {
-  tag_name?: string;
-}
 
 function StatusLabel({ status }: { status: GameStatus }) {
   return <span className={`status-label status-label-${status}`}>{status}</span>;
@@ -159,46 +155,6 @@ export function GamesClient({
   dict: GamesDict;
 }) {
   const [filter, setFilter] = useState<string>("all");
-  const [versionedGames, setVersionedGames] = useState<Game[]>(games);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function refreshLatestVersions() {
-      const nextGames = await Promise.all(
-        games.map(async (game) => {
-          try {
-            const response = await fetch(
-              `https://api.github.com/repos/${game.repo}/releases/latest`,
-              {
-                headers: {
-                  Accept: "application/vnd.github+json",
-                  "X-GitHub-Api-Version": "2022-11-28",
-                },
-                signal: controller.signal,
-              }
-            );
-
-            if (!response.ok) return game;
-
-            const release = (await response.json()) as GitHubLatestRelease;
-            return release.tag_name ? { ...game, version: release.tag_name } : game;
-          } catch {
-            return game;
-          }
-        })
-      );
-
-      if (!controller.signal.aborted) {
-        setVersionedGames(nextGames);
-      }
-    }
-
-    setVersionedGames(games);
-    refreshLatestVersions();
-
-    return () => controller.abort();
-  }, [games]);
 
   const filterOptions: { key: string; label: string }[] = [
     { key: "all", label: dict.filterAll },
@@ -209,8 +165,8 @@ export function GamesClient({
 
   const filtered =
     filter === "all"
-      ? versionedGames
-      : versionedGames.filter((g) => g.status === filter);
+      ? games
+      : games.filter((g) => g.status === filter);
 
   return (
     <>

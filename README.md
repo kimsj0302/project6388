@@ -12,7 +12,7 @@
 |------|------|
 | Framework | Next.js (App Router, TypeScript) |
 | Hosting | Vercel (static export) |
-| File hosting | PnP: Vercel static files; rulebooks/card info: GitHub Releases |
+| File hosting | Vercel static files (`public/`) |
 | Data source | `data/games.json` |
 | i18n | Path-based (`/en/`, `/ko/`), English fallback |
 
@@ -75,7 +75,6 @@ public/
       "en": "English description",
       "ko": "한국어 설명"
     },
-    "repo": "<GITHUB_OWNER>/p6388-mimas",   // GitHub repo 전체 이름
     "image": "/images/games/mimas.png",     // (선택) 게임 카드 이미지
     "downloads": {
       "rulebooks": {                        // 언어별 규칙서 파일명
@@ -93,19 +92,11 @@ public/
 
 ## Download URL Rules
 
-규칙서와 Card Info 버튼은 GitHub Release를 가리킵니다. PnP 버튼은 이 사이트의 `/pnp/<codename>/pnp.pdf`를 가리킵니다. PnP 파일은 `public/pnp/<codename>/pnp.pdf`에 둡니다.
+다운로드 버튼은 이 사이트의 정적 파일을 가리킵니다:
 
-GitHub 다운로드 URL 패턴:
-
-```
-https://github.com/<owner>/<repo>/releases/latest/download/<asset>
-```
-
-이를 위해 **Release에 첨부하는 파일명은 항상 고정**합니다:
-
-- 규칙서(영어): `rulebook_en.pdf`
-- 규칙서(한국어): `rulebook_ko.pdf` (있을 때)
-- PnP(공용): `public/pnp/<codename>/pnp.pdf`
+- 규칙서: `public/downloads/<codename>/rulebook_<locale>.pdf`
+- Card Info: `public/downloads/<codename>/<파일명>.png`
+- PnP: `public/pnp/<codename>/pnp.pdf`
 
 버전 표기는 `games.json`의 `version` 필드로만 관리합니다.
 
@@ -114,21 +105,20 @@ https://github.com/<owner>/<repo>/releases/latest/download/<asset>
 ### 새 게임 추가
 
 1. 코드명 선택 (토성 위성 이름, 예: `tethys`)
-2. GitHub repo 생성: `p6388-tethys`
-3. 규칙서를 배포할 경우 Release에 `rulebook_en.pdf`, (선택) `rulebook_ko.pdf` 첨부
-4. PnP PDF를 `public/pnp/<codename>/pnp.pdf`에 복사
-5. (선택) 게임 이미지를 `public/images/games/tethys.png`에 추가
-6. `data/games.json`에 항목 1개 추가 (`en` 필수, 다른 언어는 선택)
-7. Push → Vercel 자동 배포
+2. 규칙서와 Card Info 파일을 `public/downloads/tethys/`에 복사
+3. PnP PDF를 `public/pnp/tethys/pnp.pdf`에 복사
+4. (선택) 게임 이미지를 `public/images/games/tethys.png`에 추가
+5. `data/games.json`에 항목 1개 추가 (`en` 필수, 다른 언어는 선택)
+6. Push → Vercel 자동 배포
 
 ### 기존 게임 업데이트 (새 버전)
 
-1. PnP를 변경했다면 `public/pnp/<codename>/pnp.pdf` 교체
-2. 규칙서를 변경했다면 게임 repo의 새 Release에 해당 PDF 업로드
+1. 변경된 파일을 `public/pnp/<codename>/` 또는 `public/downloads/<codename>/`에서 교체
+2. `data/games.json`의 파일명과 파일 경로가 일치하는지 확인
 3. `data/games.json`의 `version` 필드 업데이트
 4. Push → Vercel 자동 배포
 
-> 규칙서 버튼은 `latest` 릴리즈를 가리킵니다. PnP 버튼은 홈페이지에 포함된 PDF를 가리킵니다.
+> 파일을 갱신하면 홈페이지도 다시 배포해야 합니다.
 
 ## Development
 

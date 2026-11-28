@@ -11,7 +11,6 @@
       "en": "CASE THREE: steal jewels by playing into zones without police; everyone submits one card at a time, and the board and police shift as cards are resolved.",
       "ko": "CASE THREE는 보석을 훔치기 위해 경찰이 없는 안전한 구역을 노리며 카드를 동시에 제출하고, 경찰을 피해 득점을 쌓는 카드 게임이다."
     },
-    "repo": "kimsj0302/p6388-mimas",
     "image": "/images/games/mimas.png",
     "specs": {
       "players": "3~4",
@@ -38,7 +37,6 @@
       "en": "Troll is a bluffing card game where players read the currents, use hidden information, and outguess their rivals to catch the most fish.",
       "ko": "트롤은 바다의 흐름을 읽고 자신만이 가지는 정보와 심리전을 통해 가장 많은 물고기를 확보하는 블러핑,심리전 카드게임이다."
     },
-    "repo": "kimsj0302/p6388-enceladus",
     "image": "/images/games/enceladus.png",
     "specs": {
       "players": "3~5",
@@ -47,7 +45,7 @@
     },
     "downloads": {
       "rulebooks": {
-        "ko": "rulebook_KO.pdf"
+        "ko": "rulebook_ko.pdf"
       },
       "card_info_asset": "cards_card_info.png",
       "pnp_asset": "pnp.pdf"
@@ -65,7 +63,6 @@
       "en": "Being Hero is a climbing/shedding survival card game where players manage light and dark cards, risk entering Rage through repeated passes, and try to keep the lowest penalty score over three rounds.",
       "ko": "Being Hero는 패스를 반복하면 분노와 탈락 위험이 커지는 구조 속에서, 밝은면/어두운면 카드를 관리하며 3판 동안 벌점을 최소화하는 클라이밍·셰딩 생존 카드게임입니다."
     },
-    "repo": "kimsj0302/p6388-dione",
     "image": "/images/games/dione.png",
     "specs": {
       "players": "3~4",
@@ -92,7 +89,6 @@
       "en": "GOB is a product-combination card game where players beat the previous pair with a higher product or match its result digits to seize the lead.",
       "ko": "GOB (곱)은 두 숫자의 곱을 이용하는 카드게임입니다. 이전 조합보다 더 큰 곱을 내거나 결과 숫자를 맞춰 주도권을 가져갑니다."
     },
-    "repo": "kimsj0302/p6388-iapetus",
     "image": "/images/games/iapetus.png",
     "specs": {
       "players": "3~4",
@@ -119,7 +115,6 @@
       "en": "Three Frames: Nature in Focus is a card game about taking three striking nature photographs by placing animal cards, then completing matching tree-card scenes.",
       "ko": "나무와 동물들을 배치하고 가장 훌륭한 3장의 사진을 찍는 게임입니다."
     },
-    "repo": "kimsj0302/p6388-titan",
     "image": "/images/games/titan.png",
     "specs": {
       "players": "1~4",
@@ -128,7 +123,7 @@
     },
     "downloads": {
       "rulebooks": {
-        "ko": "rulebook_KO.pdf"
+        "ko": "rulebook_ko.pdf"
       },
       "card_info_asset": "Titan_card_info.png",
       "pnp_asset": "pnp.pdf"

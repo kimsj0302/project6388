@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { withLatestReleaseVersions } from "@/lib/github-releases";
 import { locales, type Locale } from "@/i18n/config";
 import gamesData from "@/data/games.json";
 import { getDictionary } from "@/i18n/get-dictionary";
@@ -30,8 +29,7 @@ export default async function GamesPage({
 }) {
   const { locale } = await params;
   const dict = getDictionary(locale as Locale);
-  const mergedGames = normalizeGames(gamesData);
-  const games = await withLatestReleaseVersions(mergedGames);
+  const games = normalizeGames(gamesData);
 
   return (
     <>

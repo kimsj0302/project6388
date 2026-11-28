@@ -40,7 +40,6 @@ export interface Game {
   status: GameStatus;
   version?: string;
   summary: LocalizedString;
-  repo: string;
   image?: string;
   specs?: GameSpecs;
   downloads: GameDownloads;

@@ -19,7 +19,7 @@ export function getRulebookLinks(game: Game): RulebookLink[] {
       )
       .map(([locale, filename]) => ({
         locale,
-        url: `https://github.com/${game.repo}/releases/latest/download/${filename}`,
+        url: `/downloads/${game.code}/${filename}`,
       }));
   }
 
@@ -28,7 +28,7 @@ export function getRulebookLinks(game: Game): RulebookLink[] {
     return [
       {
         locale: defaultLocale,
-        url: `https://github.com/${game.repo}/releases/latest/download/${downloads.rulebook_asset}`,
+        url: `/downloads/${game.code}/${downloads.rulebook_asset}`,
       },
     ];
   }
@@ -45,9 +45,5 @@ export function getCardInfoUrl(game: Game): string | null {
     return null;
   }
 
-  return `https://github.com/${game.repo}/releases/download/${game.version}/${game.downloads.card_info_asset}`;
-}
-
-export function getRepoUrl(game: Game): string {
-  return `https://github.com/${game.repo}`;
+  return `/downloads/${game.code}/${game.downloads.card_info_asset}`;
 }
