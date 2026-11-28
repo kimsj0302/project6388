@@ -12,7 +12,7 @@
 |------|------|
 | Framework | Next.js (App Router, TypeScript) |
 | Hosting | Vercel (static export) |
-| File hosting | GitHub Releases (per-game repo) |
+| File hosting | PnP: Vercel static files; rulebooks/card info: GitHub Releases |
 | Data source | `data/games.json` |
 | i18n | Path-based (`/en/`, `/ko/`), English fallback |
 
@@ -82,7 +82,7 @@ public/
         "en": "rulebook_en.pdf",            // 영어 규칙서 (필수)
         "ko": "rulebook_ko.pdf"             // 한국어 규칙서 (선택)
       },
-      "pnp_asset": "pnp.zip"
+      "pnp_asset": "pnp.pdf"
     }
   }
 ]
@@ -93,7 +93,9 @@ public/
 
 ## Download URL Rules
 
-웹사이트 다운로드 버튼은 아래 패턴의 URL을 가리킵니다:
+규칙서와 Card Info 버튼은 GitHub Release를 가리킵니다. PnP 버튼은 이 사이트의 `/pnp/<codename>/pnp.pdf`를 가리킵니다. PnP 파일은 `public/pnp/<codename>/pnp.pdf`에 둡니다.
+
+GitHub 다운로드 URL 패턴:
 
 ```
 https://github.com/<owner>/<repo>/releases/latest/download/<asset>
@@ -103,7 +105,7 @@ https://github.com/<owner>/<repo>/releases/latest/download/<asset>
 
 - 규칙서(영어): `rulebook_en.pdf`
 - 규칙서(한국어): `rulebook_ko.pdf` (있을 때)
-- PnP(공용): `pnp.zip`
+- PnP(공용): `public/pnp/<codename>/pnp.pdf`
 
 버전 표기는 `games.json`의 `version` 필드로만 관리합니다.
 
@@ -113,19 +115,20 @@ https://github.com/<owner>/<repo>/releases/latest/download/<asset>
 
 1. 코드명 선택 (토성 위성 이름, 예: `tethys`)
 2. GitHub repo 생성: `p6388-tethys`
-3. 첫 Release 생성 → `rulebook_en.pdf`, (선택) `rulebook_ko.pdf`, `pnp.zip` 첨부
-4. (선택) 게임 이미지를 `public/images/games/tethys.png`에 추가
-5. `data/games.json`에 항목 1개 추가 (`en` 필수, 다른 언어는 선택)
-6. Push → Vercel 자동 배포
+3. 규칙서를 배포할 경우 Release에 `rulebook_en.pdf`, (선택) `rulebook_ko.pdf` 첨부
+4. PnP PDF를 `public/pnp/<codename>/pnp.pdf`에 복사
+5. (선택) 게임 이미지를 `public/images/games/tethys.png`에 추가
+6. `data/games.json`에 항목 1개 추가 (`en` 필수, 다른 언어는 선택)
+7. Push → Vercel 자동 배포
 
 ### 기존 게임 업데이트 (새 버전)
 
-1. 게임 repo에서 새 Release 생성
-2. 동일 파일명으로 `rulebook_en.pdf`, (선택) `rulebook_ko.pdf`, `pnp.zip` 업로드
-3. `data/games.json`의 `version` 필드만 업데이트
+1. PnP를 변경했다면 `public/pnp/<codename>/pnp.pdf` 교체
+2. 규칙서를 변경했다면 게임 repo의 새 Release에 해당 PDF 업로드
+3. `data/games.json`의 `version` 필드 업데이트
 4. Push → Vercel 자동 배포
 
-> 다운로드 버튼 URL은 **절대 바꿀 필요 없음** — `latest` 릴리즈를 자동으로 가리킵니다.
+> 규칙서 버튼은 `latest` 릴리즈를 가리킵니다. PnP 버튼은 홈페이지에 포함된 PDF를 가리킵니다.
 
 ## Development
 

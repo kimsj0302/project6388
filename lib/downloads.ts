@@ -37,7 +37,7 @@ export function getRulebookLinks(game: Game): RulebookLink[] {
 }
 
 export function getPnpUrl(game: Game): string {
-  return `https://github.com/${game.repo}/releases/latest/download/${game.downloads.pnp_asset}`;
+  return `/pnp/${game.code}/${game.downloads.pnp_asset}`;
 }
 
 export function getCardInfoUrl(game: Game): string | null {
