@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { locales, type Locale } from "@/i18n/config";
 import gamesData from "@/data/games.json";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { getPnpUrl } from "@/lib/downloads";
 import { normalizeGames } from "@/lib/games";
+import { getPublicPdfPageCount } from "@/lib/pdf-pages";
 import { GamesClient } from "./games-client";
 
 export async function generateStaticParams() {
@@ -30,6 +32,14 @@ export default async function GamesPage({
   const { locale } = await params;
   const dict = getDictionary(locale as Locale);
   const games = normalizeGames(gamesData);
+  const pnpPageCounts: Record<string, number> = {};
+
+  for (const game of games) {
+    const pageCount = getPublicPdfPageCount(getPnpUrl(game));
+    if (pageCount !== null) {
+      pnpPageCounts[game.code] = pageCount;
+    }
+  }
 
   return (
     <>
@@ -38,7 +48,12 @@ export default async function GamesPage({
         <p>{dict.games.subtitle}</p>
       </div>
 
-      <GamesClient games={games} locale={locale as Locale} dict={dict.games} />
+      <GamesClient
+        games={games}
+        locale={locale as Locale}
+        dict={dict.games}
+        pnpPageCounts={pnpPageCounts}
+      />
 
       <div className="feedback-banner">
         <p>{dict.games.feedbackMessage}</p>

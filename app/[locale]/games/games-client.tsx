@@ -55,11 +55,13 @@ function GameCard({
   index,
   locale,
   dict,
+  pnpPageCount,
 }: {
   game: Game;
   index: number;
   locale: Locale;
   dict: GamesDict;
+  pnpPageCount?: number;
 }) {
   const title = localize(game.title, locale);
   const summary = localize(game.summary, locale);
@@ -108,14 +110,26 @@ function GameCard({
           <div className="game-action-row">
             <span className="game-action-label">{dict.downloadPnp}</span>
             <span className="game-action-links">
-              <a
-                href={getPnpUrl(game)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                PDF
-              </a>
+              <span className="game-action-item">
+                <a
+                  href={getPnpUrl(game)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary"
+                  aria-label={
+                    pnpPageCount
+                      ? `${dict.downloadPnp} PDF (${pnpPageCount}p)`
+                      : `${dict.downloadPnp} PDF`
+                  }
+                >
+                  PDF
+                </a>
+                {pnpPageCount && (
+                  <span className="game-action-meta" aria-hidden="true">
+                    {pnpPageCount}p
+                  </span>
+                )}
+              </span>
             </span>
           </div>
           {cardInfoUrl && (
@@ -149,10 +163,12 @@ export function GamesClient({
   games,
   locale,
   dict,
+  pnpPageCounts = {},
 }: {
   games: Game[];
   locale: Locale;
   dict: GamesDict;
+  pnpPageCounts?: Record<string, number>;
 }) {
   const [filter, setFilter] = useState<string>("all");
 
@@ -192,6 +208,7 @@ export function GamesClient({
               index={games.findIndex((item) => item.code === game.code)}
               locale={locale}
               dict={dict}
+              pnpPageCount={pnpPageCounts[game.code]}
             />
           ))}
         </div>

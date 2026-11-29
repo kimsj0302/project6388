@@ -623,6 +623,20 @@ body {
   flex-wrap: wrap;
 }
 
+.game-action-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.game-action-meta {
+  color: var(--color-text-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
